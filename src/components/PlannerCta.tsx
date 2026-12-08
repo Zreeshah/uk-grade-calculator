@@ -61,7 +61,7 @@ function PlannerButton({
 export function PlannerResultCta() {
   return (
     <section className="ug-cta-box" aria-label="UniGrade Degree Planner">
-      <p className="ug-cta-title">Your whole degree, planned — for $4.99</p>
+      <p className="ug-cta-title">Your whole degree, planned — for £3.99</p>
       <p className="ug-cta-text">
         The complete UniGrade Degree Planner: live classification forecast, target calculator and study planner in one spreadsheet. Full planner, student price — nothing cut.
       </p>
@@ -71,8 +71,7 @@ export function PlannerResultCta() {
         <li>Module Tracker for 30 modules, a 12-week Study Planner, and three scenarios side by side</li>
         <li>Excel + Google Sheets versions, one payment, yours to keep</li>
       </ul>
-      <PlannerButton location="unigrade-result-box">Get the planner — $4.99</PlannerButton>
-      <p className="ug-cta-launch">Launch offer: $3.99 with code LAUNCH for the first 2 weeks.</p>
+      <PlannerButton location="unigrade-result-box">Get the planner — £3.99</PlannerButton>
       <p className="ug-cta-note">
         The planner uses the standard UK boundaries the UniGrade calculators use. Your university&apos;s own regulations — weighting, borderline and best-credit rules — decide your final classification.
       </p>
@@ -84,13 +83,13 @@ export function PlannerHomepageBanner() {
   return (
     <section className="ug-cta-banner" aria-label="UniGrade Degree Planner">
       <div className="ug-cta-banner-text">
-        <p className="ug-cta-banner-title">Your whole degree, planned — for $4.99</p>
+        <p className="ug-cta-banner-title">Your whole degree, planned — for £3.99</p>
         <p className="ug-cta-banner-sub">
           The complete UniGrade Degree Planner: live classification forecast, target calculator and study planner in one spreadsheet. Full planner, student price — nothing cut.
         </p>
       </div>
       <PlannerButton className="ug-cta-banner-btn" location="unigrade-home-banner">
-        Get the planner — $4.99
+        Get the planner — £3.99
       </PlannerButton>
     </section>
   );
@@ -140,7 +139,7 @@ export function PlannerStickyBar() {
         <strong>UniGrade Degree Planner</strong> — know your forecast class and what you need on what&apos;s left.
       </span>
       <PlannerButton className="ug-cta-bar-btn" location="unigrade-sticky-bar">
-        Get it — $4.99
+        Get it — £3.99
       </PlannerButton>
       <button className="ug-cta-bar-close" type="button" aria-label="Dismiss" onClick={dismiss}>
         &times;
