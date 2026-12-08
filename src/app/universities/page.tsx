@@ -33,7 +33,7 @@ export default function UniversitiesPage() {
      University Grade Calculators
     </h1>
     <p className="text-lg text-slate-600">
-     Choose your university to start a provisional calculation built around that university&apos;s own published classification method — not a generic year split. Check your current programme regulations for the year weighting, rounding and borderline rules that apply to you.
+     Choose your university to find its published classification rules and any available calculation tools. Check your current programme regulations for the year weighting, rounding and borderline rules that apply to you.
     </p>
    </div>
 
@@ -45,7 +45,7 @@ export default function UniversitiesPage() {
       className="group p-5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all"
      >
       <h2 className="font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
-       {university.name} Grade Calculator
+       {university.name} {university.slug === "open-university" || university.slug === "st-andrews" ? "Classification Guide" : "Grade Calculator"}
       </h2>
       <p className="text-sm text-slate-500 mt-2">
        {university.yearWeighting}
@@ -57,7 +57,7 @@ export default function UniversitiesPage() {
    <section className="prose-custom mt-12">
     <h2>How UK degree classification works</h2>
     <p>
-     UK honours degrees are classified as First, Upper Second (2:1), Lower Second (2:2) or Third, normally at the boundaries of 70%, 60%, 50% and 40%. But the number that is compared with those boundaries is calculated differently at almost every university. Most use a credit-weighted average of Level 5 and Level 6 marks, yet the weighting, the credits that count, and the borderline rules all vary. A 33/67 split at one university, a 25/75 split at another, a banding system at a third, and a mean-and-median algorithm at a fourth can give four different answers from the same set of marks. That is why this site builds one calculator page per university instead of one generic tool: use the page for your university, and use the <Link href="/weighted-grade-calculator/">weighted grade calculator</Link> or the <Link href="/blog/uk-degree-classifications-explained/">degree classifications guide</Link> only for the general principles.
+     UK honours degrees are classified as First, Upper Second (2:1), Lower Second (2:2) or Third, normally at the boundaries of 70%, 60%, 50% and 40%. But the number that is compared with those boundaries is calculated differently at almost every university. Most use a credit-weighted average of Level 5 and Level 6 marks, yet the weighting, the credits that count, and the borderline rules all vary. A 33/67 split at one university, a 25/75 split at another, a banding system at a third, and a mean-and-median algorithm at a fourth can give four different answers from the same set of marks. Start with the page for your university, and use the <Link href="/weighted-grade-calculator/">weighted grade calculator</Link> or the <Link href="/blog/uk-degree-classifications-explained/">degree classifications guide</Link> only for the general principles.
     </p>
     <p>
      Three things decide most classifications. The first is which marks count: Year 1 almost never counts, and several universities use only your best credits — the best 100 at a level, or the best 80 final-year credits — rather than all of them. The second is the weighting: the final year usually counts more than the second, but the ratio runs from 1:2 to 2:8 and, at some universities, is replaced by banding or by a best-of-two-methods rule. The third is the borderline rule: some universities award the higher class automatically within 0.5 of a boundary, others require a credit profile, and St Andrews has no borderline uplift at all. Read your university&apos;s page for the exact combination, and confirm anything near a boundary in your programme handbook — a calculator result is provisional until your exam board confirms it.
@@ -94,10 +94,10 @@ export default function UniversitiesPage() {
      <strong>Manchester Metropolitan University</strong> weights Level 5 at 25% and Level 6 at 75%, does not round, and offers an additional Level 6 profiling route to students who were in Level 5 in 2025/26 and stayed on schedule. See the <Link href="/universities/mmu/">Manchester Metropolitan University grade calculator</Link>.
     </p>
     <p>
-     <strong>The Open University</strong> has no year split at all: classification comes from your best 120 Level 2 credits and best 120 Level 3 credits, with Level 3 double-weighted, on a grade-point scale from 1 (Distinction) to 4 where a lower total score means a better class. See the <Link href="/universities/open-university/">Open University grade calculator</Link>.
+     <strong>The Open University</strong> has no year split at all: classification comes from your best 120 Level 2 credits and best 120 Level 3 credits, with Level 3 double-weighted, on a grade-point scale from 1 (Distinction) to 4 where a lower total score means a better class. See the <Link href="/universities/open-university/">Open University classification guide</Link>.
     </p>
     <p>
-     <strong>University of St Andrews</strong> runs a four-year Scottish degree and classifies it with a credit-weighted mean and median of Honours-level grades on the 20-point scale, with no discretionary border zones. See the <Link href="/universities/st-andrews/">St Andrews grade calculator</Link>.
+     <strong>University of St Andrews</strong> runs a four-year Scottish degree and classifies it with a credit-weighted mean and median of Honours-level grades on the 20-point scale, with no discretionary border zones. See the <Link href="/universities/st-andrews/">St Andrews classification guide</Link>.
     </p>
     <p>
      <strong>University of Leeds</strong> uses a 1:2 Year 2/Year 3 weighting with an automatic higher class for averages within 0.5 of the next boundary — 69.5 is a First, with no appeal needed. See the <Link href="/universities/leeds/">Leeds grade calculator</Link>.
@@ -125,7 +125,7 @@ export default function UniversitiesPage() {
    <section className="prose-custom mt-12">
     <h2>Use university-specific tools carefully</h2>
     <p>
-     These pages help you organise module marks and credits, but they cannot replace an official classification decision. University policies can differ by programme, academic year, placement route, resit status and borderline rules. Use the linked guidance as a starting point, then confirm the details in your programme handbook or academic regulations.
+     These guides and tools explain how marks and credits are used, but they cannot replace an official classification decision. University policies can differ by programme, academic year, placement route, resit status and borderline rules. Use the linked guidance as a starting point, then confirm the details in your programme handbook or academic regulations.
     </p>
    </section>
   </div>
