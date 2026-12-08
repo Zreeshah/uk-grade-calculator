@@ -62,6 +62,20 @@ export function getMastersClassification(average: number): { classification: str
 }
 
 
+/** Keep display rounding from crossing a classification boundary. */
+export function formatClassifiedAverage(
+ average: number,
+ classify = getClassification
+): string {
+ for (let places = 2; places <= 6; places++) {
+  const displayed = average.toFixed(places);
+  if (classify(Number(displayed)).classification === classify(average).classification) {
+   return `${displayed}%`;
+  }
+ }
+ return `<${average.toFixed(2)}%`;
+}
+
 export function getGPAFromPercentage(percentage: number): number {
  if (percentage >= 70) return 4.0;
  if (percentage >= 65) return 3.7;

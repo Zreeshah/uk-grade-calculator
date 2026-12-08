@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import UniversityPage from "@/components/UniversityPage";
 import { universities } from "@/data/universities";
-import { generateSEO, generateToolSchema } from "@/lib/seo";
+import { generateSEO } from "@/lib/seo";
 
 const uni = universities[2];
 
 export const metadata: Metadata = generateSEO({
- title: "St Andrews Grade Calculator - Free",
- description: "Free St Andrews grade calculator. Calculate your University of St Andrews degree classification using the Scottish 4-year degree structure.",
+ title: "St Andrews Degree Classification Guide",
+ description: "Understand how St Andrews classifies honours degrees on its 20-point scale using the credit-weighted mean and median. Read the official policy.",
  path: "/universities/st-andrews/",
 });
 
 export default function Page() {
- const toolSchema = generateToolSchema(uni.name + " Grade Calculator", uni.description, "https://unigradecalculator.co.uk/universities/st-andrews/");
-  return (
- <>
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema) }} />
- <UniversityPage uni={uni} />
- </>
- );
+ return <UniversityPage uni={uni} />;
 }

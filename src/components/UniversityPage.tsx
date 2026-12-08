@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import GradeCalculator from "@/components/GradeCalculator";
+import LeedsClassificationCalculator from "@/components/LeedsClassificationCalculator";
 import MmuClassificationCalculator from "@/components/MmuClassificationCalculator";
 import YearWeightingCalculator from "@/components/YearWeightingCalculator";
 import FAQ from "@/components/FAQ";
@@ -21,6 +22,14 @@ const regionGroups: Record<string, string[]> = {
   "Distance Learning": ["open-university"],
 };
 
+function isGuideOnly(slug: string) {
+ return slug === "open-university" || slug === "st-andrews";
+}
+
+function universityPageName(shortName: string, slug: string) {
+ return isGuideOnly(slug) ? `${shortName} Degree Classification Guide` : `${shortName} Grade Calculator`;
+}
+
 function getRelatedUnis(slug: string): { name: string; href: string }[] {
   let ownRegion = "";
   for (const [region, slugs] of Object.entries(regionGroups)) {
@@ -31,7 +40,7 @@ function getRelatedUnis(slug: string): { name: string; href: string }[] {
     for (const s of regionGroups[ownRegion]) {
       if (s !== slug) {
         const u = universities.find((uni) => uni.slug === s);
-        if (u) results.push({ name: `${u.shortName} Grade Calculator`, href: `/universities/${u.slug}/` });
+        if (u) results.push({ name: universityPageName(u.shortName, u.slug), href: `/universities/${u.slug}/` });
       }
     }
   }
@@ -41,7 +50,7 @@ function getRelatedUnis(slug: string): { name: string; href: string }[] {
       for (const s of slugs) {
         if (results.length >= 4) break;
         const u = universities.find((uni) => uni.slug === s);
-        if (u) results.push({ name: `${u.shortName} Grade Calculator`, href: `/universities/${u.slug}/` });
+        if (u) results.push({ name: universityPageName(u.shortName, u.slug), href: `/universities/${u.slug}/` });
       }
     }
   }
@@ -59,26 +68,46 @@ const relatedLinks = [
 
 export default function UniversityPage({ uni }: { uni: UniversityData }) {
  const source = universitySources[uni.slug];
+ const guideOnly = isGuideOnly(uni.slug);
+ const isLeeds = uni.slug === "leeds";
+ const pageName = universityPageName(uni.shortName, uni.slug);
 
  return (
  <div className="container-main py-8">
  <Breadcrumb
  items={[
  { label: "Universities", href: "/universities/" },
- { label: `${uni.shortName} Grade Calculator` },
+ { label: pageName },
  ]}
  />
 
  <div className="text-center mb-10">
  <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
- {uni.shortName} Grade Calculator
+ {pageName}
  </h1>
  <p className="text-lg text-slate-600 max-w-2xl mx-auto">
- Use this {uni.shortName} grade calculator to estimate your {uni.name} degree classification. Enter confirmed module grades and credits below.
+ {guideOnly
+  ? `See how ${uni.name} classifies honours degrees and find the official guidance for your programme.`
+  : isLeeds
+  ? "Estimate your classification from your credit-weighted Year 2 and Year 3 averages under Leeds’ current standard honours rules."
+  : `Use this ${uni.shortName} grade calculator to estimate your ${uni.name} degree classification. Enter confirmed module grades and credits below.`}
  </p>
  </div>
 
- {uni.slug === "mmu" ? (
+ {guideOnly ? (
+ <section className="card" aria-labelledby="official-method-heading">
+  <h2 id="official-method-heading" className="text-xl font-bold text-slate-900">Use the university’s grading scale</h2>
+  <p className="mt-2 text-slate-700">
+   {uni.slug === "open-university"
+    ? "OU module grades such as 1 (Distinction) are grade points, not percentages."
+    : "St Andrews Honours marks such as 17 are out of 20, not percentages."}
+   {" "}The percentage calculator is not shown here because it cannot classify these marks.
+  </p>
+  <a className="btn-primary mt-4 inline-flex" href={uni.slug === "open-university" ? "https://help.open.ac.uk/documents/policies/working-out-your-class-of-honours" : source.url}>Open the official classification guidance</a>
+ </section>
+ ) : isLeeds ? (
+ <LeedsClassificationCalculator />
+ ) : uni.slug === "mmu" ? (
  <MmuClassificationCalculator />
  ) : (
  <GradeCalculator
@@ -104,7 +133,7 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
   </ul>
  </section>
 
- {uni.splitMethod && uni.slug !== "mmu" && (
+ {uni.splitMethod && uni.slug !== "mmu" && !isLeeds && !guideOnly && (
  <YearWeightingCalculator
  defaultYearTwoWeight={String(uni.yearWeightY2)}
  defaultYearThreeWeight={String(uni.yearWeightY3)}
@@ -146,13 +175,15 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
  <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>. {uni.slug === "mmu" ? "Checked 30 October 2026." : "Checked 19 October 2026."} {source.scope}
  </p>
 
+ {!guideOnly && !isLeeds && <>
  <h2>Degree Classification Boundaries</h2>
  <p>
  These are the usual UK honours classification boundaries. Your programme regulations remain authoritative:
  </p>
+ </>}
  </div>
 
- <ClassificationTable classifications={degreeClassifications} />
+ {!guideOnly && !isLeeds && <ClassificationTable classifications={degreeClassifications} />}
 
  <div className="prose-custom">
  <h2>How to Calculate Your {uni.shortName} Grade</h2>
@@ -161,17 +192,21 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
  <li key={step}>{step}</li>
  ))}
  </ol>
- <p>{uni.calculatorNote}</p>
+ {isLeeds ? (
+ <p>Need to calculate a year average first? Use the <Link href="/weighted-grade-calculator/">credit-weighted average calculator</Link> separately for each year. Then enter the two averages in the Leeds tool above.</p>
+ ) : !guideOnly && <p>{uni.calculatorNote}</p>}
 
+ {!guideOnly && <>
  <h2>When to Use This {uni.shortName} Grade Calculator</h2>
  <p>{uni.whenToUse}</p>
- <p>
+ {!isLeeds && <p>
  Start by calculating each module from its coursework, practical and exam components if needed. Then add the module result here with its credit value. If you are still waiting for results, use the target option to model a range of marks rather than relying on a single prediction. This gives {uni.shortName} students a practical route from individual assessment marks to an overall degree-classification estimate. Your university&apos;s exam board and academic regulations remain the source of your official classification.
- </p>
+ </p>}
+ </>}
 
  <h2>Useful Tools for {uni.shortName} Students</h2>
  <p>
- Beyond the basic calculator above, we have several tools that {uni.shortName} students find helpful:
+ The tools below use percentage marks and do not replace your university’s own classification rules.
  </p>
  <ul>
  <li>Use our <Link href="/">university grade calculator</Link> for a quick overall classification check across all your modules.</li>
@@ -194,7 +229,7 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
  <h3 className="font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
  {related.name}
  </h3>
- <p className="text-sm text-slate-500 mt-1">Free grade calculator tailored for this university.</p>
+ <p className="text-sm text-slate-500 mt-1">View grading guidance and available tools.</p>
  </Link>
  ))}
  </div>

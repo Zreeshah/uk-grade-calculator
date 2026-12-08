@@ -7,6 +7,7 @@ import {
  createModule,
  calculateWeightedAverage,
  getClassification,
+ formatClassifiedAverage,
  getMastersClassification,
  calculateTargetGrade,
  getGPAFromPercentage,
@@ -86,10 +87,10 @@ export default function GradeCalculator({
  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
  <div>
  <p className="text-sm text-slate-500 mb-1">Your Overall Grade</p>
- <p className="text-3xl font-bold text-slate-900">{average.toFixed(2)}%</p>
+ <p className="text-3xl font-bold text-slate-900">{formatClassifiedAverage(average, getClassFn)}</p>
  </div>
  <div className="text-right">
- <p className="text-sm text-slate-500 mb-1">Classification</p>
+ <p className="text-sm text-slate-500 mb-1">Standard grade band</p>
  <p className={`text-xl font-bold ${result.classColor}`}>{result.classification}</p>
  </div>
  {type === "gpa" && gpa !== null && (

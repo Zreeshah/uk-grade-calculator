@@ -7,7 +7,7 @@ const uni = universities[4];
 
 export const metadata: Metadata = generateSEO({
  title: "Leeds Grade Calculator - Free Tool",
- description: "Free University of Leeds grade calculator. Calculate your degree classification at this Russell Group university with custom year weightings.",
+ description: "Free University of Leeds grade calculator. Estimate a Leeds honours classification with exact 1:2 year weighting and the 0.5 borderline rule for eligible students.",
  path: "/universities/leeds/",
 });
 
