@@ -7,7 +7,7 @@ const uni = universities[6];
 
 export const metadata: Metadata = generateSEO({
  title: "Sheffield Hallam Grade Calculator",
- description: "Free Sheffield Hallam University grade calculator. Calculate your SHU degree classification using the 33/67 year weighting system.",
+ description: uni.description,
  path: "/universities/sheffield-hallam/",
 });
 

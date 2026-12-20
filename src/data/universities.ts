@@ -475,12 +475,12 @@ export const universities: UniversityData[] = [
  methodNote:
  "Sheffield Hallam Regulation 10 calculates honours degrees by the best-outcome method: Method 1 is 25% of the Level 5 average and 75% of the Level 6 average; Method 2 is 100% of the Level 6 average. The Assessment Board automatically uses whichever method gives you the better result. The borderline rules are published: a final average of 68.01–69.99% with 70% or more in at least 60 Level 6 credits gives a First; 58.01–59.99% with 60% or more in at least 60 Level 6 credits gives a 2:1; 48.01–49.99% with 50% or more in at least 60 Level 6 credits gives a 2:2. Integrated master's degrees use the same best-outcome idea across Levels 6 and 7.",
  calculatorNote:
- "Use the year-weighting tool below, pre-set to SHU's Method 1 (25/75): enter your credit-weighted Level 5 and Level 6 averages. Then check Method 2 separately — your Level 6 average on its own — and take the better of the two results. If either result falls in a borderline band, check the Level 6 credit rule on this page: 60 or more Level 6 credits at the higher band's threshold can lift you a class.",
+ "The calculator compares both methods and shows how many Level 6 credits meet each borderline threshold. Only use the estimate if the current standard honours rules apply to your award.",
  howToSteps: [
- "Work out your credit-weighted Level 5 average and your Level 6 average from your module marks and credits (usually 20 credits, dissertations 40).",
- "Method 1: combine them 25/75 using the year-weighting tool below, pre-set to SHU's split.",
- "Method 2: take your Level 6 average on its own.",
- "Take the better of the two methods — the board does this automatically — then check the borderline table if you are in a borderline band.",
+ "Enter your credit-weighted Level 5 average.",
+ "Enter each Level 6 mark and its credit value, for a total of 120 marked credits.",
+ "Compare Method 1 (25% Level 5 and 75% Level 6) with Method 2 (100% Level 6).",
+ "Check the estimated classification and the Level 6 credit count that supports any borderline uplift.",
  ],
  whenToUse:
  "Use this Sheffield Hallam grade calculator when you have Level 5 and Level 6 marks and want a provisional classification under Regulation 10. It is most useful after second-year results, when you can see whether your final year needs to carry you under Method 2, and again after final-year results when you are checking the borderline table. Regulation 10 and your course requirements remain the authoritative sources, and the calculation can change with your confirmed-results date, so check the current version of the regulation.",
