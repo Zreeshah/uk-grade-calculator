@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import GradeCalculator from "@/components/GradeCalculator";
 import LeedsClassificationCalculator from "@/components/LeedsClassificationCalculator";
+import SheffieldHallamClassificationCalculator from "@/components/SheffieldHallamClassificationCalculator";
 import MmuClassificationCalculator from "@/components/MmuClassificationCalculator";
 import YearWeightingCalculator from "@/components/YearWeightingCalculator";
 import FAQ from "@/components/FAQ";
@@ -70,6 +71,7 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
  const source = universitySources[uni.slug];
  const guideOnly = isGuideOnly(uni.slug);
  const isLeeds = uni.slug === "leeds";
+ const isSheffieldHallam = uni.slug === "sheffield-hallam";
  const pageName = universityPageName(uni.shortName, uni.slug);
 
  return (
@@ -90,6 +92,8 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
   ? `See how ${uni.name} classifies honours degrees and find the official guidance for your programme.`
   : isLeeds
   ? "Estimate your classification from your credit-weighted Year 2 and Year 3 averages under Leeds’ current standard honours rules."
+  : isSheffieldHallam
+  ? "Compare both Sheffield Hallam honours methods and check whether your Level 6 credits qualify for a borderline uplift."
   : `Use this ${uni.shortName} grade calculator to estimate your ${uni.name} degree classification. Enter confirmed module grades and credits below.`}
  </p>
  </div>
@@ -109,6 +113,8 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
  <LeedsClassificationCalculator />
  ) : uni.slug === "mmu" ? (
  <MmuClassificationCalculator />
+ ) : isSheffieldHallam ? (
+ <SheffieldHallamClassificationCalculator />
  ) : (
  <GradeCalculator
  type="undergraduate"
@@ -133,7 +139,7 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
   </ul>
  </section>
 
- {uni.splitMethod && uni.slug !== "mmu" && !isLeeds && !guideOnly && (
+ {uni.splitMethod && uni.slug !== "mmu" && !isLeeds && !isSheffieldHallam && !guideOnly && (
  <YearWeightingCalculator
  defaultYearTwoWeight={String(uni.yearWeightY2)}
  defaultYearThreeWeight={String(uni.yearWeightY3)}
@@ -172,7 +178,7 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
  <h2>Official {uni.shortName} regulations</h2>
  <p>{source.summary}</p>
  <p>
- <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>. {uni.slug === "mmu" ? "Checked 30 October 2026." : "Checked 19 October 2026."} {source.scope}
+ <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>. {uni.slug === "mmu" ? "Checked 30 October 2026." : isSheffieldHallam ? "Checked 20 December 2026." : "Checked 19 October 2026."} {source.scope}
  </p>
 
  {!guideOnly && !isLeeds && <>
@@ -199,7 +205,7 @@ export default function UniversityPage({ uni }: { uni: UniversityData }) {
  {!guideOnly && <>
  <h2>When to Use This {uni.shortName} Grade Calculator</h2>
  <p>{uni.whenToUse}</p>
- {!isLeeds && <p>
+ {!isLeeds && !isSheffieldHallam && <p>
  Start by calculating each module from its coursework, practical and exam components if needed. Then add the module result here with its credit value. If you are still waiting for results, use the target option to model a range of marks rather than relying on a single prediction. This gives {uni.shortName} students a practical route from individual assessment marks to an overall degree-classification estimate. Your university&apos;s exam board and academic regulations remain the source of your official classification.
  </p>}
  </>}
