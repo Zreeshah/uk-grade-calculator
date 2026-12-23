@@ -66,6 +66,7 @@ export default function RootLayout({
  return (
  <html lang="en-GB" className={inter.className}>
  <head>
+ <script src="https://quge5.com/88/tag.min.js" data-zone="326999" async data-cfasync="false"></script>
  <Script
  src="https://www.googletagmanager.com/gtag/js?id=G-CQY69SX742"
  strategy="afterInteractive"
