@@ -9,6 +9,9 @@ import { PlannerStickyBar } from "@/components/PlannerCta";
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
+ other: {
+ monetag: "c48f5924000bb4d4eb624538a576b4a8",
+ },
  title: "UK Grade Calculator - Free University Grade Calculator",
  description:
  "Free UK university grade calculator. Calculate your module grades, degree classification, weighted average, BTEC UCAS tariff points, GPA, and more. Trusted by thousands of UK students.",
